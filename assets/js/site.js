@@ -185,7 +185,7 @@ componentDidMount() {
     const isOrder = !!f.closest('.drawer');
     if (isOrder) { rows.unshift(''); $('[data-line]').filter((l) => !l.hidden).reverse().forEach((l) => rows.unshift(l.querySelector('b').textContent + ' x ' + l.querySelector('[data-lq]').textContent + ' = ' + l.querySelector('[data-lt]').textContent)); rows.push('', 'Subtotal inc. GST: ' + d.querySelector('[data-sub]').textContent); }
     const subj = isOrder ? 'Crete-Away+ order request' : (d.querySelector('[data-page="crete"]') ? 'Crete-Away+ enquiry' : 'Website enquiry');
-    w.location.href = 'mailto:info@e-cs.com.au?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(rows.join('\n'));
+    w.location.href = 'mailto:' + ['info', 'e-cs.com.au'].join(String.fromCharCode(64)) + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(rows.join('\n'));
     const ok = d.querySelector(f.getAttribute('data-form')); f.hidden = true; if (ok) ok.hidden = false;
   };
   d.addEventListener('submit', this.onSubmit);

@@ -49,7 +49,7 @@ No application pool recycle or IIS restart is needed for a static file deploymen
 
 ## Things to finish before launch
 
-- **Forms.** There is no server-side form handler. The contact form, the Crete-Away+ enquiry form and the cart order request open the visitor's email app with the details filled in, addressed to info@e-cs.com.au. Replace with a real form endpoint when one is available (see `onSubmit` in `site.js`).
+- **Forms.** There is no server-side form handler. The contact form, the Crete-Away+ enquiry form and the cart order request open the visitor's email app with the details filled in, addressed to the ECS enquiries inbox. Replace with a real form endpoint when one is available (see `onSubmit` in `site.js`).
 - **Payment.** The Crete-Away+ cart sends an order request only. No online payment is taken.
 - **Placeholders in square brackets** mark content ECS still needs to supply: DUST-CHEM 76 data sheets and pack sizes, the Crete-Away+ applicator pump pricing and Safety Data Sheet, and the source of the coal research figures.
 - **Images.** The 200 L Crete-Away+ drum is an illustration and the 5 L uses the 20 L pack photo until product photographs are supplied. Client names are set in type until logo files and permissions are supplied.
