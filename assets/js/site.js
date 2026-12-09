@@ -135,6 +135,12 @@ componentDidMount() {
     if ((el = t.closest('[data-burger]'))) { const o = !hw.classList.contains('open'); hw.classList.toggle('open', o); el.setAttribute('aria-expanded', String(o)); d.body.style.overflow = o ? 'hidden' : ''; hdr.classList.remove('away'); return; }
     if ((el = t.closest('[data-megabtn]'))) { setMega(!hdr.classList.contains('mopen')); return; }
     if (!t.closest('.mega')) setMega(false);
+    if ((el = t.closest('[data-gal]'))) {
+      const box = el.parentElement, main = d.querySelector('[data-gal-main]'), im = main ? main.querySelector('img') : null;
+      if (im) { im.src = el.getAttribute('data-gal'); im.alt = el.getAttribute('data-alt') || ''; main.classList.toggle('photo', el.getAttribute('data-fit') === 'photo'); }
+      $('[data-gal]', box).forEach((b) => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      return;
+    }
     if ((el = t.closest('[data-tab]'))) {
       const box = el.closest('[data-tabs]'), id = el.getAttribute('data-tab');
       if (box) { $('[data-tab]', box).forEach((b) => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }); $('[data-panel]', box).forEach((p) => p.classList.toggle('on', p.getAttribute('data-panel') === id)); }
